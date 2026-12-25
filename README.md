@@ -2,9 +2,11 @@
   <img src="static/flow.svg" width="104" alt="个人知识库标志">
 </p>
 
-<h1 align="center">个人知识库 · Knowledge Pilot</h1>
+<h1 align="center">个人知识库 · Personal Knowledge Base</h1>
 
-<p align="center"><strong>一款可以自己部署的中文 AI 工作台。用自己的笔记回答问题，随时回到原文核对。</strong></p>
+<p align="center"><strong>忘了笔记标题，只记得大意？用自己的话提问，让 AI 帮你找回原文。</strong></p>
+
+<p align="center">可本地部署的开源 AI 知识库，支持中文语义检索、知识问答、来源追溯和长期记忆。</p>
 
 <p align="center">
   <a href="LICENSE"><img src="docs/images/license.svg" height="24" alt="MIT 许可证"></a>
@@ -19,9 +21,9 @@
 
 ![电脑端智能对话与手机端笔记列表](docs/images/cover.png)
 
-> 上次读书会为什么要缩短开场？把当时的反馈找出来，帮我列出下次要改的三件事。
+> “上次读书会为什么要缩短开场？帮我找出当时的反馈，列出下次要改的三件事。”
 
-把试讲反馈、读书笔记和筹备清单存进 **个人知识库**。下次准备活动时，你可以搜关键词找回原话，也可以让 AI 结合几次活动的记录整理建议。核对出处后，把准备工作排进日程，顺手记下场地开支。
+你可能记得有人提过「开场太长」，笔记里写的却是「讨论时间不足」。开启[语义检索](#models)后，**个人知识库** 可以按意思查找相关片段。接入模型后，AI 能结合几次活动的记录整理建议，并标出用到的笔记。你可以回到原文核对，再把下次的准备工作排进日程。
 
 - **先用起来，再决定是否接入 AI**　不填模型密钥也能录入和搜索笔记、管理日程、记录收支。知识库、财务、日程和新媒体运营四个插件都随源码提供。
 - **让 AI 读懂已有资料**　接入自己的本地模型或云端 API，结合笔记、长期记忆和对话历史提问。也可以通过 MCP 授权其他 AI 工具检索知识库。
@@ -115,7 +117,7 @@ python3 -m venv .venv
 
 ## 参与项目
 
-遇到问题或有改进建议，欢迎提交 [GitHub Issue](https://github.com/dameng2026/knowledge-pilot/issues)。请附上复现步骤、Python 版本和浏览器版本，并遮住截图中的账号、密钥和私人笔记。
+遇到问题或有改进建议，欢迎提交 [GitHub Issue](https://github.com/dameng2026/personal-knowledge-base/issues)。请附上复现步骤、Python 版本和浏览器版本，并遮住截图中的账号、密钥和私人笔记。
 
 每个测试脚本单独运行。以下示例使用已安装依赖的虚拟环境。
 
