@@ -1,0 +1,51 @@
+#learning-settings{margin:0 0 16px;border-radius:12px;background:var(--panel-2);padding:14px 16px}
+#learning-settings label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:600;cursor:pointer}
+#learning-settings input{appearance:none;display:block;position:relative;width:40px;height:23px;border:none;background:#a4aabe;border-radius:20px;cursor:pointer}
+#learning-settings input:checked{background:var(--accent)}
+#learning-settings input:before{content:"";position:absolute;top:3px;left:3px;display:block;background:#fff;width:17px;height:17px;border-radius:50%}
+#learning-settings input:checked:before{left:20px}
+#learning-settings p{margin:8px 0 0;color:var(--ink-2);font-size:13px;line-height:1.75}
+.personal #mem-list .mem-meta,.personal #mem-list .mem-text{overflow-wrap:anywhere}
+.personal #care-open,.personal [data-review],.learn-receipt button{color:var(--accent-strong);background:var(--accent-soft)}
+.learn-receipt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.learn-receipt button{max-width:100%;text-align:left;font-size:13px;line-height:1.55;padding:6px 11px;border:0;border-radius:9px;white-space:normal;overflow-wrap:anywhere}
+#care-dialog{margin:auto;padding:0;max-width:94vw;width:790px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-2);color:var(--ink);max-height:88dvh;overflow:hidden;line-height:1.6;overflow-wrap:anywhere}
+#care-dialog[open]{display:flex;flex-direction:column}
+#care-dialog::backdrop{background:#171a304d;backdrop-filter:blur(3px)}
+#care-dialog h2,#care-dialog h3{font-size:19px;margin:0;font-weight:650}
+#care-dialog h3{font-size:16px}
+#care-dialog p{font-size:13px;color:var(--ink-2);margin:8px 0}
+#care-dialog button{flex:none;padding:8px 13px;font-size:13px;line-height:1.4;background:#fff;color:var(--ink-2);border:1px solid var(--line);border-radius:9px;max-width:100%;overflow-wrap:anywhere}
+#care-dialog button:hover{border-color:var(--accent);color:var(--accent-strong)}
+#care-dialog button[data-close]{font-size:23px;width:34px;height:34px;padding:0;border:none}
+#care-dialog .care-primary{color:white;background:var(--accent);font-weight:600}
+.care-head,.care-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.care-foot{border:0;border-top:1px solid var(--line);justify-content:flex-end;padding-block:13px}
+.care-foot span{margin-right:auto;font-size:12px;color:var(--muted)}
+.care-foot:empty,.care-alert:empty{display:none}
+.care-scroll{overflow:auto;overscroll-behavior:contain;padding:18px 24px;min-height:0}
+.care-info{color:var(--ink-2);font-size:13px}
+#care-dialog .care-success{background:#eff9f4;color:#146953;padding:10px 13px;border-radius:10px;margin:0 0 14px}
+.care-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+#care-dialog .care-tabs button{font-size:13px;padding:8px 10px}
+#care-dialog .care-tabs button[aria-pressed=true],#care-dialog .care-link{color:var(--accent-strong);background:var(--accent-soft);border:1px solid transparent}
+.care-tabs b{margin-left:3px}
+.care-items article{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}
+.care-items article:last-child{border:none;padding-bottom:4px}
+.care-items strong{display:block;font-size:15px;font-weight:600}
+#care-dialog small{display:block;font-size:12px;color:var(--muted);margin:3px 0 6px}
+#care-dialog article p{margin:6px 0 0;color:var(--accent-strong)}
+#care-dialog .care-empty{padding:42px 0;text-align:center;color:var(--muted)}
+.care-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.care-cols section{min-width:0}
+#care-dialog pre{font:14px/1.75 var(--font-sans);white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 12px;padding:13px 15px;border-radius:10px;background:var(--panel-2);color:var(--ink)}
+.care-cols section:last-child b{color:var(--accent-strong)}
+@media(max-width:650px){
+  #care-dialog{border-radius:16px;max-height:92dvh}
+  .care-scroll,.care-head,.care-foot{padding:13px 15px}
+  .care-cols{grid-template-columns:minmax(0,1fr);gap:10px}
+  .care-items article{gap:8px}
+  #care-dialog button{padding:8px;font-size:12px}
+  .care-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #care-dialog .care-tabs button{padding:8px 3px}
+}

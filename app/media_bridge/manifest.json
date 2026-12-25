@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "新媒体运营 · 分发助手",
+  "version": "3.0.0",
+  "description": "按设定间隔同步账号、作品、抖音封面及单条视频数据。上传和发布仍由你确认。",
+  "minimum_chrome_version": "106",
+  "permissions": ["activeTab","scripting","alarms","storage"],
+  "host_permissions": [
+    "https://*.douyinpic.com/*",
+    "https://*.byteimg.com/*",
+    "https://*.douyinvod.com/*",
+    "https://*.douyinstatic.com/*",
+    "https://creator.douyin.com/*",
+    "https://member.bilibili.com/*",
+    "https://creator.xiaohongshu.com/*",
+    "https://channels.weixin.qq.com/*"
+  ],
+  "action": {"default_popup": "popup.html"},
+  "background": {"service_worker": "worker.js"}
+}

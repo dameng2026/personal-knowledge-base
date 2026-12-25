@@ -1,0 +1,262 @@
+#da-hub {
+  min-width: 0;
+  color: var(--ink-2);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#da-hub[hidden] {
+  display: none !important;
+}
+#da-hub[aria-busy="true"] button {
+  opacity: 0.6;
+  pointer-events: none;
+}
+#da-hub .dh-top,
+#da-hub .dh-row,
+#da-hub .dh-flex,
+#da-hub .dh-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#da-hub .dh-top,
+#da-hub .dh-row {
+  justify-content: space-between;
+}
+#da-hub .dh-top {
+  margin-bottom: 14px;
+}
+#da-hub .dh-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+#da-hub .dh-top h3,
+#da-hub h4 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+#da-hub h4 {
+  font-size: 16px;
+}
+#da-hub p,
+#da-hub small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 7px 0 14px;
+}
+#da-hub small {
+  margin: 1px 0;
+}
+#da-hub .dh-tabs {
+  margin: 18px 0;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+#da-hub button,
+#da-hub input:not([type="checkbox"]),
+#da-hub select,
+#da-hub textarea {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink-2);
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  border-radius: 9px;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+}
+#da-hub select,
+#da-hub .dh-flex input,
+#da-hub .dh-flex label {
+  flex: 1 1 155px;
+}
+#da-hub input:not([type="checkbox"]),
+#da-hub textarea,
+#da-hub label select {
+  width: 100%;
+  margin: 6px 0;
+}
+#da-hub label {
+  display: block;
+  margin: 12px 0;
+  font-size: 14px;
+}
+#da-hub button,
+#da-hub summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+#da-hub button:hover,
+#da-hub a {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#da-hub .dh-primary {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+#da-hub .dh-secure {
+  display: inline-block;
+  padding: 9px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+}
+#da-hub .dh-primary:hover {
+  color: white;
+  filter: brightness(0.9);
+}
+#da-hub .dh-tabs button {
+  border: 0;
+  padding: 7px 10px;
+}
+#da-hub .dh-tabs .dh-primary {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+#da-hub .dh-form {
+  padding: 0 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8f9fe;
+}
+#da-hub .dh-form small {
+  margin-top: 10px;
+}
+#da-hub .dh-form label {
+  flex-basis: 200px;
+  margin: 12px 0 6px;
+}
+#da-hub .dh-address {
+  display: flex;
+  align-items: center;
+  background: #f6f8fc;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 10px;
+}
+#da-hub .dh-address code {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+#da-hub .dh-form .dh-error p {
+  color: inherit;
+}
+#da-hub #dh-once button {
+  margin-right: 6px;
+}
+#da-hub details {
+  min-width: 0;
+  max-width: 100%;
+}
+#da-hub .dh-block {
+  margin-top: 20px;
+}
+#da-hub details {
+  margin: 12px 0;
+}
+#da-hub pre {
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f6f8fc;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 12px;
+  max-height: 340px;
+  overflow: auto;
+  font: 13px/1.7 monospace;
+}
+#da-hub .dh-ok:not(:empty),
+#da-hub .dh-error {
+  color: #006951;
+  background: #eef9f5;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#da-hub .dh-error {
+  color: #a53b13;
+  background: #fff4e8;
+}
+#da-hub #dh-search {
+  margin: 14px 0;
+}
+#settings-tabs button svg {
+  pointer-events: none;
+}
+@media (max-width: 880px) {
+  #da-hub {
+    grid-column: 1/-1;
+    padding: 16px;
+  }
+  #da-hub .dh-tabs {
+    gap: 4px;
+  }
+  #da-hub .dh-tabs button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #da-hub input:not([type="checkbox"]),
+  #da-hub textarea,
+  #da-hub select {
+    font-size: 16px;
+  }
+  #da-hub .dh-flex > * {
+    min-width: 0;
+  }
+  #da-hub .dh-form .dh-flex {
+    gap: 0;
+  }
+  #da-hub .dh-form label {
+    margin: 8px 0 0;
+  }
+}
+#da-hub .dh-quick h4 {
+  font-size: 19px;
+}
+#da-hub #dh-universal {
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.8;
+  max-height: 210px;
+  padding: 14px 16px;
+  color: var(--ink-2);
+}
+#da-hub .dh-quick small {
+  margin: 10px 0 22px;
+}
+#da-hub .dh-secondary {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+#da-hub .dh-row small {
+  white-space: pre-wrap;
+}
+#da-hub .dh-row > div:first-child {
+  min-width: 0;
+}
+#da-hub .dh-row b {
+  font-size: 14px;
+}
+#da-hub #dh-result p {
+  color: #006951;
+}
+@media (max-width: 600px) {
+  #da-hub .dh-quick .dh-primary {
+    width: 100%;
+  }
+  #da-hub #dh-universal {
+    max-height: 165px;
+  }
+}

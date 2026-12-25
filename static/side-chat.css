@@ -1,0 +1,151 @@
+/* Personal work areas scroll independently from the conversation. */
+.personal :is(#sched-view,#finance-view).active{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,25vw,420px);
+  grid-template-rows:minmax(0,1fr);align-items:stretch;overflow:hidden;min-width:0;padding:0
+}
+.work-board{overflow:auto;min-width:0;container:board / inline-size;padding:32px clamp(20px,2.2vw,46px) 48px}
+.assistant-rail{display:flex;flex-direction:column;min-height:0;min-width:0;position:relative;
+  background:linear-gradient(158deg,#f6f6ff 0,#fafaff 150px,#fbfbfe 330px);border-left:1px solid var(--line)}
+.assistant-rail button,.rail-open{display:flex;align-items:center;justify-content:center;color:var(--ink-2);background:none;border:0}
+.rail-head{display:flex;align-items:center;padding:24px 18px 18px;gap:9px;border-bottom:1px solid #e9e9f3}
+.rail-head>div{margin-right:auto}
+.rail-head h2{font-size:16px;line-height:1.5}
+.rail-context{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.rail-head button{width:30px;height:30px;color:#6e718a;border-radius:8px}
+.rail-head button:hover,.rail-quick:hover,.rail-open:hover{background:var(--accent-soft);color:var(--accent)}
+.rail-log{flex:1;overflow:auto;overscroll-behavior:contain;padding:22px 18px 18px;scrollbar-width:thin}
+.rail-intro{padding:8px 1px}
+.rail-intro h3{font-size:16px;margin-bottom:8px}
+.rail-intro p{font-size:13px;line-height:1.85;color:#686c82;margin-bottom:22px}
+.assistant-rail button[data-prompt]{justify-content:space-between;gap:8px;width:100%;border:1px solid var(--line);background:white;
+  margin:8px 0 0;padding:12px 14px;font-size:13px;text-align:left;border-radius:12px;transition:background .16s,border-color .16s}
+.rail-intro button span,.rail-presets button span{color:var(--accent);font-size:15px}
+.assistant-rail button[data-prompt]:hover{border-color:#c1c1fa;color:var(--accent);background:#f5f5ff}
+.rail-user,.rail-reply{font-size:14px;line-height:1.75;overflow-wrap:anywhere;margin-bottom:18px}
+.rail-user{background:#eaeaff;color:#343260;max-width:90%;white-space:pre-wrap;width:fit-content;margin-left:auto;padding:9px 14px;border-radius:16px 16px 4px 16px}
+.rail-reply .md-body{font-size:14px;line-height:1.8;overflow:auto;color:var(--ink-2)}
+.rail-reply .md-body :is(h1,h2,h3){font-size:16px}
+.rail-status:not(:empty){margin:8px 0;color:var(--accent);font-size:13px}
+.rail-reply .pa-btns,.rail-reply .pa-head{flex-wrap:wrap}
+.rail-compose{position:relative;padding:12px 16px 20px}
+.rail-entry{border:1px solid #dcdcfa;box-shadow:0 4px 18px #6664ab10;border-radius:18px;background:white;padding:13px}
+.rail-entry:focus-within{border-color:#9996ea;box-shadow:0 0 0 3px var(--accent-glow)}
+.rail-entry textarea{font:inherit;font-size:14px;line-height:1.6;background:transparent;display:block;resize:none;width:100%;min-width:0;border:0;padding:0;color:var(--ink)}
+body.personal .rail-entry textarea:focus{outline:0;box-shadow:none}
+.rail-tools{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:8px}
+.rail-tools .rail-quick{gap:5px;font-size:12px;border-radius:9px;padding:6px 7px}
+.rail-quick svg{width:15px;color:var(--accent)}
+.rail-entry .rail-send{width:34px;height:34px;background:var(--accent);color:white;border-radius:50%}
+.rail-entry .rail-send:hover{background:var(--accent-strong)}
+.rail-presets{position:absolute;bottom:calc(100% - 5px);left:16px;right:16px;max-height:min(340px,45vh);overflow:auto;
+  padding:6px;background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow-2)}
+.rail-presets button[data-prompt]{border:0;margin:0;padding:10px}
+.rail-open,.rail-backdrop{display:none}
+@media(min-width:881px){
+  .personal #finance-view.active.rail-folded{grid-template-columns:minmax(0,1fr)}
+  .rail-folded .assistant-rail{display:none}
+  .rail-folded .rail-open{display:flex;position:absolute;right:22px;bottom:20px;z-index:3;gap:6px;padding:12px 18px;
+    background:#fff;color:var(--accent);border:1px solid #dedffe;box-shadow:0 5px 20px #39399520;border-radius:23px;font-size:14px}
+  .rail-folded .work-board{padding-bottom:88px}
+}
+@media(min-width:1750px){
+  #sched-view .rail-head{padding:28px 24px 22px}
+  #sched-view .rail-head h2{font-size:18px}
+  #sched-view .rail-log{padding:24px}
+  #sched-view .rail-intro p,#sched-view .assistant-rail button[data-prompt]{font-size:14px}
+  #sched-view .rail-user,#sched-view .rail-reply .md-body,#sched-view .rail-entry textarea{font-size:15px}
+}
+@container board (max-width:900px){
+  .personal .fin-wrap[data-layout=overview]{grid-template-columns:minmax(0,1fr)}
+  .personal .sched-wrap :is(.sched-hero,.quad-grid,.note-card,.cal-card){grid-column:1;grid-row:auto}
+  .personal #cal-toggle{display:block;text-align:left;width:fit-content;background:var(--panel-2);color:var(--ink-2);
+    padding:9px 12px;border-radius:10px;border:1px solid var(--line);font-size:13px}
+  .personal .sched-wrap[data-layout=plans] #cal-toggle,.personal .sched-wrap:not(.calendar-open) .cal-card{display:none}
+  .personal .cal-card{width:min(480px,100%)}
+  .personal .fin-card{padding:15px 12px}
+  .personal .fin-cards{gap:10px}
+  .personal .fin-card .f-v{font-size:clamp(17px,2.45cqw,22px)}
+  .personal .sched-wrap,.personal .fin-wrap{gap:16px}
+  .personal .plan-grid{grid-template-columns:minmax(0,1fr)}
+}
+@container board (max-width:685px){
+  .personal .fin-cards,.personal .fin-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .personal .fin-rec-head,.personal .plan-head,.personal .fin-wrap h3{flex-wrap:wrap}
+  .personal .fin-wrap .set-card{padding:16px}
+  .personal .ws-tabs{gap:16px}
+  .personal .plan-card{padding:14px}
+  .personal .fin-debt .info{flex-basis:100%}
+  .personal .fin-debt .amt{margin-left:0}
+  .personal .fin-debt .ops{margin-left:auto;flex-basis:auto;flex-wrap:wrap}
+}
+@container board (max-width:550px){
+  .personal .sched-wrap .quad-grid,.personal .fin-grid2,.personal .fin-grid3{grid-template-columns:minmax(0,1fr)}
+  .personal .fin-wrap .ff-row,.personal .fin-wrap .ff-head{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .personal .page-heading{flex-wrap:wrap;gap:6px}
+  .personal .page-heading button{padding:9px;font-size:13px}
+  .personal .note-card{padding:13px}
+  .personal .note-fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:880px){
+  .personal #finance-view.active{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .work-board{padding:20px 15px 26px}
+  .assistant-rail{border:0;border-top:1px solid var(--line);background:#fbfbff}
+  .rail-compose{padding:9px 12px}
+  .rail-entry{padding:8px 10px}
+  .rail-entry textarea{font-size:16px}
+  .rail-head{padding:12px 16px}
+  .rail-head img{width:30px}
+  .rail-head h2{font-size:15px}
+  .rail-expanded .rail-backdrop{display:block;position:absolute;inset:0;z-index:3;background:#1d203532}
+  .rail-expanded .assistant-rail{position:absolute;z-index:4;bottom:0;left:0;right:0;height:min(85%,640px);border-radius:20px 20px 0 0;box-shadow:0 -12px 44px #23285017}
+  .rail-expanded .rail-hide svg{display:none}
+  .rail-expanded .rail-hide:after{content:"﹀";font-size:20px}
+  .view:not(.rail-expanded) :is(.rail-head,.rail-log,.rail-quick,.rail-presets){display:none}
+  .view:not(.rail-expanded) .rail-entry{display:flex;gap:10px;align-items:center;padding:6px 7px 6px 11px;border-radius:24px}
+  .view:not(.rail-expanded) .rail-entry:before{content:"";flex:none;width:26px;height:23px;background:url(flow.svg) center/contain no-repeat}
+  .view:not(.rail-expanded) .rail-entry textarea{height:26px;flex:1}
+  .view:not(.rail-expanded) .rail-tools{margin:0}
+}
+
+/* 日程工作区按可用宽度分栏。先收起助手，再将时间线并入当前子页。 */
+.personal #sched-view.active{
+  --left-pane:0px;--right-pane:0px;
+  grid-template-columns:var(--left-pane) minmax(0,1fr) var(--right-pane);
+  grid-template-rows:minmax(0,1fr)
+}
+.personal #sched-view.active:is([data-panes=two],[data-panes=three]){--left-pane:clamp(270px,24%,420px)}
+.personal #sched-view.active[data-panes=three]:not(.rail-folded){--left-pane:max(274px,19%);--right-pane:max(300px,20%)}
+#sched-view>.work-board{grid-area:1 / 2;overscroll-behavior:contain;scrollbar-width:none}
+#sched-view>.work-board::-webkit-scrollbar{display:none;width:0;height:0}
+#sched-view[data-panes=three]>.assistant-rail{border-left:none;background:var(--panel)}
+#sched-view[data-panes=three] .rail-head{border-bottom:none}
+#sched-view[data-panes=three] .rail-intro{padding-top:0}
+#sched-view>.assistant-rail{grid-area:1 / 3}
+#sched-view>#agenda-timeline{
+  grid-area:1 / 1;min-width:0;overflow:auto;overscroll-behavior:contain;
+  padding:32px 0 44px clamp(16px,1.25vw,32px);background:var(--panel)
+}
+#sched-view>#agenda-timeline .agenda-heading{margin-bottom:22px}
+#sched-view>#agenda-timeline h3{font-size:22px}
+#sched-view>#agenda-timeline :is(#block-total,.block-row small){font-size:13px}
+#sched-view>#agenda-timeline .block-row span+span{font-size:15px;padding:13px 14px}
+#sched-view:is(.rail-folded,:not([data-panes=three])):not(.rail-expanded)>.assistant-rail{display:none}
+#sched-view:is(.rail-folded,:not([data-panes=three])):not(.rail-expanded)>.rail-open{
+  display:flex;position:absolute;right:18px;bottom:16px;z-index:3;gap:6px;padding:12px 18px;
+  background:#fff;color:var(--accent);border:1px solid #dedffe;box-shadow:0 5px 20px #39399520;border-radius:23px;font-size:14px
+}
+#sched-view:is(.rail-folded,:not([data-panes=three]))>.work-board{padding-bottom:88px}
+@media(min-width:881px){
+  #sched-view .work-board{padding-inline:clamp(20px,1.6vw,40px)}
+  #sched-view.rail-expanded .rail-backdrop{display:block;position:absolute;inset:0;z-index:3;background:#1d203522}
+  #sched-view.rail-expanded .assistant-rail{position:absolute;grid-area:auto;z-index:4;inset:0 0 0 auto;width:min(400px,92%);box-shadow:-10px 0 36px #23285014}
+}
+@media(max-width:880px){
+  #sched-view.rail-expanded .assistant-rail{grid-area:auto}
+  .personal #sched-view.active[data-panes=inline]:not(.rail-expanded){grid-template-rows:minmax(0,1fr) auto}
+  #sched-view.active[data-panes=inline]:not(.rail-expanded)>.rail-open{
+    position:static;grid-area:2 / 2;justify-self:end;margin:5px 15px 7px;padding:9px 14px
+  }
+  #sched-view.active[data-panes=inline]>.work-board{padding-bottom:20px;scroll-padding-bottom:18px}
+}
+
